@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPocket — Финансовый порядок в 2 касания</title>
+    <style>
+        :root {
+            --primary: #1E3A5F;
+            --accent: #2ECC71;
+            --bg-light: #F8F9FA;
+            --text-dark: #2C3E50;
+            --text-light: #FFFFFF;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { color: var(--text-dark); line-height: 1.6; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        header .tagline { font-size: 1.4rem; opacity: 0.9; margin-bottom: 30px; font-weight: 300; }
+        
+        section { padding: 60px 0; }
+        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: var(--primary); }
+        
+        #about { background: white; text-align: center; max-width: 700px; margin: 0 auto; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .card-box { padding: 30px; border-radius: var(--radius); }
+        .problem-box { background: #fff0f0; border-left: 5px solid #ff6b6b; }
+        .solution-box { background: #e8f8f0; border-left: 5px solid var(--accent); }
+        
+        .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .audience-card { background: white; padding: 25px; border-radius: var(--radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
+        .audience-card h3 { color: var(--primary); margin-bottom: 10px; }
+        .audience-card p { font-size: 0.9rem; color: #666; }
+
+        #features { background: var(--bg-light); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .feature-item { text-align: center; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; color: var(--primary); }
+        
+        #survey { background: var(--primary); color: white; text-align: center; padding: 80px 0; }
+        #survey h2 { color: white; }
+        
+        footer { background: #112236; color: #8899aa; text-align: center; padding: 40px 0; font-size: 0.9rem; }
+        .contacts-list { list-style: none; margin: 15px 0 0; padding: 0; }
+        .contacts-list li { margin: 8px 0; }
+        .contacts-list a { color: #a0b3c6; text-decoration: none; transition: 0.2s; }
+        .contacts-list a:hover { color: white; }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Первый экран -->
+    <header>
+        <div class="container">
+            <h1>FinPocket</h1>
+            <p class="tagline">Финансовый порядок в 2 касания.<br>Учёт расходов и доходов без стресса и рутины.</p>
+            <a href="#survey" class="btn">Пройти опрос и получить ранний доступ</a>
+        </div>
+    </header>
+
+    <!-- 2. О проекте -->
+    <section id="about">
+        <div class="container">
+            <h2>О проекте</h2>
+            <p>FinPocket — это мобильное приложение для тех, кто хочет контролировать свои деньги, но не хочет становиться бухгалтером. Мы создали инструмент, который помогает студентам, начинающим специалистам и семьям избегать кассовых разрывов и формировать привычку накоплений.</p>
+            <br>
+            <p><strong>Наша задача:</strong> сделать финансовый учёт максимально быстрым и понятным, чтобы вы тратили время на жизнь, а не на таблицы.</p>
+        </div>
+    </section>
+
+    <!-- 3. Проблема -->
+    <section id="problem" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2>Проблема</h2>
+            <div class="grid-2">
+                <div class="card-box problem-box">
+                    <h3>Деньги исчезают незаметно</h3>
+                    <p>Большинство людей не записывает мелкие траты: кофе, проезд, снеки. В итоге к 20-му числу месяца бюджет пуст, а непонятно, куда всё ушло.</p>
+                </div>
+                <div class="card-box problem-box">
+                    <h3>Сложные приложения</h3>
+                    <p>Существующие трекеры перегружены функциями, графиками и платными подписками. Чтобы внести одну покупку, нужно сделать 5 кликов — это лень делать в потоке.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Решение -->
+    <section id="solution">
+        <div class="container">
+            <h2>Наше решение</h2>
+            <div class="grid-2">
+                <div class="card-box solution-box">
+                    <h3>Скорость ввода</h3>
+                    <p>Добавление траты за 3 секунды. Крупные кнопки, умные подсказки и сохранение шаблонов для регулярных платежей.</p>
+                </div>
+                <div class="card-box solution-box">
+                    <h3>Визуальный контроль</h3>
+                    <p>Никаких сложных таблиц. Вы видите понятные прогресс-бары: сколько осталось до лимита и когда безопасно тратить.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Для кого -->
+    <section id="audience" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2>Для кого FinPocket</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <h3>Студенты</h3>
+                    <p>Контроль стипендии и подработок. Чтобы денег хватало не только на первую неделю месяца.</p>
+                </div>
+                <div class="audience-card">
+                    <h3>Начинающие специалисты</h3>
+                    <p>Управление первой зарплатой, оплата аренды и подписок без страха уйти в минус.</p>
+                </div>
+                <div class="audience-card">
+                    <h3>Многодетные семьи</h3>
+                    <p>Общий бюджет для супругов, учет расходов на детей и планирование крупных покупок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Ключевые возможности -->
+    <section id="features">
+        <div class="container">
+            <h2>Ключевые возможности</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <h4>Быстрый ввод</h4>
+                    <p>Запись операции в 2 касания экрана</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔔</span>
+                    <h4>Умные лимиты</h4>
+                    <p>Напоминания при приближении к бюджету</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📴</span>
+                    <h4>Оффлайн-режим</h4>
+                    <p>Работает без интернета, синхронизируется позже</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <h4>Приватность</h4>
+                    <p>Ваши данные защищены и доступны только вам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Блок анкеты -->
+    <section id="survey">
+        <div class="container">
+            <h2>Помогите нам стать лучше</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem;">Мы разрабатываем приложение, которое решит ваши проблемы с бюджетом. Пройдите короткий опрос (2 минуты), чтобы мы учли ваши пожелания.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc52AQFPwjMt7xfxffs15RtT_E2e81q6xCG-MM-0aHB5p4PDw/viewform?usp=publish-editor" class="btn" style="background: white; color: var(--primary);" target="_blank">Пройти анкетирование</a>
+        </div>
+    </section>
+
+    <!-- 8. Контакты / Футер -->
+    <footer>
+        <div class="container">
+            <h3 style="color: white; margin-bottom: 10px;">FinPocket</h3>
+            <p>Управляй деньгами легко.</p>
+            
+            <ul class="contacts-list">
+                <li>Почта: <a href="mailto:litvinenkoartur966@gmail.com">litvinenkoartur966@gmail.com</a></li>
+                <li>Телефон: <a href="tel:+79522092044">+7 (952) 209-20-44</a></li>
+                <li>Telegram: <a href="https://t.me/APTAx" target="_blank">@APTAx</a></li>
+            </ul>
+            
+            <p style="margin-top: 25px; opacity: 0.5;">© 2026 FinPocket Project. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
